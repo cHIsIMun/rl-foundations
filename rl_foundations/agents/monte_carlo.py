@@ -13,7 +13,7 @@ class MonteCarlo(Agent):
 
     def __init__(self, n_states: int, n_actions: int, gamma: float = 0.99,
                  epsilon: float = 1.0, epsilon_min: float = 0.01,
-                 epsilon_decay_episodes: int = 500):
+                 epsilon_decay_episodes: int = 500, seed: int | None = None):
         self.n_actions = n_actions
         self.gamma = gamma
         self.epsilon = epsilon
@@ -22,10 +22,11 @@ class MonteCarlo(Agent):
         self.Q = np.zeros((n_states, n_actions), dtype=float)
         self._counts = np.zeros((n_states, n_actions), dtype=int)
         self._episode: list[Transition] = []
+        self._rng = np.random.default_rng(seed)
 
     def act(self, state, *, greedy: bool = False):
-        if not greedy and np.random.rand() < self.epsilon:
-            return int(np.random.randint(self.n_actions))
+        if not greedy and self._rng.random() < self.epsilon:
+            return int(self._rng.integers(self.n_actions))
         return int(np.argmax(self.Q[state]))
 
     def learn(self, transition: Transition) -> None:

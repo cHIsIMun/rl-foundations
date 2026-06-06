@@ -28,8 +28,9 @@ class DQN(Agent):
                  gamma: float = 0.99, epsilon: float = 1.0, epsilon_min: float = 0.01,
                  epsilon_decay_episodes: int = 500, buffer_size: int = 10_000,
                  batch_size: int = 64, warmup: int = 1_000, target_sync: int = 500,
-                 hidden: int = 128):
+                 hidden: int = 128, seed: int | None = None):
         self.n_actions = n_actions
+        self._rng = np.random.default_rng(seed)
         self.gamma = gamma
         self.epsilon = epsilon
         self.epsilon_min = epsilon_min
@@ -46,8 +47,8 @@ class DQN(Agent):
         self._steps = 0
 
     def act(self, state, *, greedy: bool = False):
-        if not greedy and np.random.rand() < self.epsilon:
-            return int(np.random.randint(self.n_actions))
+        if not greedy and self._rng.random() < self.epsilon:
+            return int(self._rng.integers(self.n_actions))
         with torch.no_grad():
             s = torch.as_tensor(np.asarray(state), dtype=torch.float32).unsqueeze(0)
             return int(self.q_net(s).argmax(dim=1).item())
