@@ -5,7 +5,13 @@ from rl_foundations.core.types import Transition
 
 
 class Sarsa(TabularAgent):
-    """On-policy temporal-difference control (SARSA)."""
+    """On-policy temporal-difference control (SARSA).
+
+    A ação de bootstrap a' é amostrada da política ε-greedy dentro de learn(),
+    não acoplada à próxima ação executada pelo Trainer. O alvo continua sendo um
+    estimador on-policy não-enviesado de E[Q(s',a')] sob a política ε-greedy
+    (estilo expected/sampled-SARSA), e converge corretamente.
+    """
 
     def _epsilon_greedy(self, state, greedy: bool) -> int:
         if not greedy and self._rng.random() < self.epsilon:
