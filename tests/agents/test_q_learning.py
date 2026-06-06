@@ -11,6 +11,13 @@ def test_update_moves_q_toward_target():
     assert np.isclose(agent.Q[0, 0], 5.0)  # 0 + 0.5*(10 - 0)
 
 
+def test_update_uses_max_when_not_done():
+    agent = QLearning(n_states=2, n_actions=2, alpha=0.5, gamma=1.0, epsilon=0.0)
+    agent.Q[1] = np.array([2.0, 8.0])
+    agent.learn(Transition(0, 0, 0.0, 1, False))
+    assert np.isclose(agent.Q[0, 0], 4.0)  # 0 + 0.5*(0 + 1.0*max(2,8) - 0)
+
+
 def test_greedy_act_picks_argmax():
     agent = QLearning(n_states=2, n_actions=2, epsilon=0.0)
     agent.Q[0] = np.array([1.0, 5.0])

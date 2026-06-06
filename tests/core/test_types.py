@@ -17,3 +17,7 @@ def test_history_records_and_summarizes():
     assert h.returns == [1.0, 3.0]
     assert h.lengths == [5, 7]
     assert h.mean_return() == 2.0
+
+
+def test_history_mean_return_empty():
+    assert History().mean_return() == 0.0
