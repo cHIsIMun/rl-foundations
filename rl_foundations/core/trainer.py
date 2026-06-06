@@ -33,6 +33,7 @@ class Trainer:
         return history
 
     def evaluate(self, num_episodes: int, max_steps: int = 500) -> float:
+        set_global_seed(self.seed)
         returns = []
         for ep in range(num_episodes):
             state, _ = self.env.reset(seed=10_000 + self.seed + ep)
